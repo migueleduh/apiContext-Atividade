@@ -1,5 +1,7 @@
-import React from 'react';
 import { View, StyleSheet, SafeAreaView } from 'react-native';
+import { useContext } from 'react';
+import { ThemeContext } from '../contexts/ThemeContext';
+import { Colors } from './colors';
 
 interface Props {
   children: React.ReactNode;
@@ -7,8 +9,12 @@ interface Props {
 
 export function ScreenWrapper({ children }: Props) {
   // TODO: Passo 2 da Atividade - Use o ThemeContext aqui em vez de cores fixas
+  const {theme } = useContext(ThemeContext);
+
+  const currentColors = Colors[theme];
+
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={[styles.container, {backgroundColor: currentColors.background},]}  >
       {children}
     </SafeAreaView>
   );
@@ -16,9 +22,8 @@ export function ScreenWrapper({ children }: Props) {
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
-    backgroundColor: '#FFFFFF', // Refatorar: Deve vir do tema dinamicamente
+    flex: 1, 
     padding: 20,
-    justifyContent: "center"
+    justifyContent: "center",
   },
 });
