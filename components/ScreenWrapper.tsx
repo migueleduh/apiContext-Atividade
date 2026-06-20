@@ -1,6 +1,6 @@
-import { View, StyleSheet, SafeAreaView } from 'react-native';
-import { useContext } from 'react';
-import { ThemeContext } from '../contexts/ThemeContext';
+import { View, StyleSheet} from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { useTheme } from '../contexts/ThemeContext';
 import { Colors } from './colors';
 
 interface Props {
@@ -9,7 +9,7 @@ interface Props {
 
 export function ScreenWrapper({ children }: Props) {
   // TODO: Passo 2 da Atividade - Use o ThemeContext aqui em vez de cores fixas
-  const {theme } = useContext(ThemeContext);
+  const {theme } = useTheme();
 
   const currentColors = Colors[theme];
 

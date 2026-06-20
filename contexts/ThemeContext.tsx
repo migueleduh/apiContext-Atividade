@@ -1,4 +1,4 @@
-import { createContext, useState } from "react";
+import { createContext, useState, useContext } from "react";
 
 type Mode =  'light' | 'dark';
 
@@ -29,3 +29,5 @@ export const ThemeProvider = ({children}: {children: React.ReactNode}) => {
         </ThemeContext.Provider>
     );
 }
+
+export const useTheme = () => useContext(ThemeContext);
